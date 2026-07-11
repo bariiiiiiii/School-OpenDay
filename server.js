@@ -6,8 +6,7 @@ app.use(express.json());
 app.use(express.static('public'));
 
 const DATA_FILE = 'submissions.json';
-const ADMIN_KEY = 'wiam2026'; // change this to your own secret word
-
+const ADMIN_KEY = process.env.ADMIN_KEY || 'wiam2026';
 function readSubmissions() {
   try {
     const raw = fs.readFileSync(DATA_FILE, 'utf8');
