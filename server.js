@@ -1,50 +1,35 @@
 const express = require('express');
-const fs = require('fs');
 const app = express();
 
 app.use(express.json());
 app.use(express.static('public'));
 
-const DATA_FILE = 'submissions.json';
 const ADMIN_KEY = process.env.ADMIN_KEY || 'wiam2026';
-function readSubmissions() {
-  try {
-    const raw = fs.readFileSync(DATA_FILE, 'utf8');
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
-}
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzOPGAkPT0MeG_pYORnsHbbEuyRiHRkmJs7d-VRIZfnmSBjyusE_ZG0o4lguDo_nkSqIg/exec';
 
-function writeSubmissions(list) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(list, null, 2));
-}
-
-app.post('/api/submit', (req, res) => {
+app.post('/api/submit', async (req, res) => {
   const { fullName, speciality, bacYear } = req.body;
 
-  const submissions = readSubmissions();
-
-  submissions.push({
+  const entry = {
     fullName,
     speciality,
     bacYear,
     submittedAt: new Date().toISOString(),
-  });
+  };
 
-  writeSubmissions(submissions);
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry),
+    });
 
-  console.log('Saved:', fullName);
-  res.json({ message: 'Got it, thanks!' });
-});
-
-app.get('/api/submissions', (req, res) => {
-  if (req.query.key !== ADMIN_KEY) {
-    return res.status(401).json({ message: 'Not authorized' });
+    console.log('Saved to Google Sheet:', fullName);
+    res.json({ message: 'Got it, thanks!' });
+  } catch (err) {
+    console.error('Failed to save to Google Sheet:', err);
+    res.status(500).json({ message: 'حدث خطأ أثناء الحفظ' });
   }
-
-  const submissions = readSubmissions();
-  res.json(submissions);
 });
 
 const PORT = 3000;
