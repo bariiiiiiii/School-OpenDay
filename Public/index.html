@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يوم مفتوح للتخصصات لتلاميذ الباكالوريا</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="brick-overlay"></div>
+
+  <main class="card" id="card">
+    <div class="crest">
+      <img src="logo.jpg" alt="شعار مدرسة الوئام التعليمية" class="logo">
+    </div>
+
+    <h1 class="title">يوم مفتوح للتخصصات<br><span>لتلاميذ الباكالوريا</span></h1>
+
+    <div class="divider">
+      <span class="dot dot-blue"></span>
+      <span class="line"></span>
+      <span class="dot dot-gold"></span>
+    </div>
+
+    <h2 class="subtitle">انضم إلينا كمشرف</h2>
+
+    <form id="joinForm" novalidate>
+      <div class="field">
+        <label for="fullName">الاسم واللقب</label>
+        <input type="text" id="fullName" name="fullName" placeholder="" autocomplete="name" required>
+        <span class="error" id="err-fullName"></span>
+      </div>
+
+      <div class="field">
+        <label for="speciality">التخصص</label>
+        <input type="text" id="speciality" name="speciality" placeholder=" " required>
+        <span class="error" id="err-speciality"></span>
+      </div>
+
+      <div class="field">
+        <label for="bacYear">سنة أخذ الباكالوريا</label>
+        <input type="number" id="bacYear" name="bacYear" placeholder="" min="1990" max="2026" required>
+        <span class="error" id="err-bacYear"></span>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="btn-text">إرسال</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="credit">
+    <span>Made By Bari Laanani</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
