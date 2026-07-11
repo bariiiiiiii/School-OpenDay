@@ -42,9 +42,15 @@
       </div>
 
       <div class="field">
-        <label for="bacYear">سنة الحصول على الباكالوريا</label>
-        <input type="number" id="bacYear" name="bacYear" placeholder="" min="1990" max="2026" required>
-        <span class="error" id="err-bacYear"></span>
+        <label for="currentLevel">المستوى الدراسي الحالي</label>
+        <input type="text" id="currentLevel" name="currentLevel" placeholder="مثال: السنة الثانية ليسانس" required>
+        <span class="error" id="err-currentLevel"></span>
+      </div>
+
+      <div class="field">
+        <label for="phoneNumber">رقم الهاتف</label>
+        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="مثال: 0555123456" inputmode="numeric" required>
+        <span class="error" id="err-phoneNumber"></span>
       </div>
 
       <button type="submit" class="submit-btn" id="submitBtn">

@@ -5,7 +5,8 @@ const statusEl = document.getElementById('formStatus');
 const fields = {
   fullName: document.getElementById('fullName'),
   speciality: document.getElementById('speciality'),
-  bacYear: document.getElementById('bacYear'),
+  currentLevel: document.getElementById('currentLevel'),
+  phoneNumber: document.getElementById('phoneNumber'),
 };
 
 function setError(fieldName, message) {
@@ -34,14 +35,21 @@ function validate() {
     setError('speciality', '');
   }
 
-  const bacYear = fields.bacYear.value.trim();
-  const yearNum = Number(bacYear);
-  const currentYear = new Date().getFullYear();
-  if (!bacYear || !Number.isInteger(yearNum) || yearNum < 1990 || yearNum > currentYear + 1) {
-    setError('bacYear', 'الرجاء إدخال سنة صحيحة');
+  const currentLevel = fields.currentLevel.value.trim();
+  if (!currentLevel) {
+    setError('currentLevel', 'الرجاء إدخال المستوى الدراسي الحالي');
     valid = false;
   } else {
-    setError('bacYear', '');
+    setError('currentLevel', '');
+  }
+
+  const phoneNumber = fields.phoneNumber.value.trim();
+  const phonePattern = /^[0-9+\s-]{8,15}$/;
+  if (!phoneNumber || !phonePattern.test(phoneNumber)) {
+    setError('phoneNumber', 'الرجاء إدخال رقم هاتف صحيح');
+    valid = false;
+  } else {
+    setError('phoneNumber', '');
   }
 
   return valid;
@@ -57,7 +65,8 @@ form.addEventListener('submit', async (e) => {
   const payload = {
     fullName: fields.fullName.value.trim(),
     speciality: fields.speciality.value.trim(),
-    bacYear: Number(fields.bacYear.value.trim()),
+    currentLevel: fields.currentLevel.value.trim(),
+    phoneNumber: fields.phoneNumber.value.trim(),
   };
 
   submitBtn.disabled = true;

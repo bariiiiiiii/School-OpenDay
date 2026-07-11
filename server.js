@@ -8,14 +8,15 @@ const ADMIN_KEY = process.env.ADMIN_KEY || 'wiam2026';
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzOPGAkPT0MeG_pYORnsHbbEuyRiHRkmJs7d-VRIZfnmSBjyusE_ZG0o4lguDo_nkSqIg/exec';
 
 app.post('/api/submit', async (req, res) => {
-  const { fullName, speciality, bacYear } = req.body;
+  const { fullName, speciality, currentLevel, phoneNumber } = req.body;
 
-  const entry = {
-    fullName,
-    speciality,
-    bacYear,
-    submittedAt: new Date().toISOString(),
-  };
+const entry = {
+  fullName,
+  speciality,
+  currentLevel,
+  phoneNumber,
+  submittedAt: new Date().toISOString(),
+};
 
   try {
     await fetch(SHEET_URL, {
